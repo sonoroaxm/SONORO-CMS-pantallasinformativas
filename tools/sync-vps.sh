@@ -78,6 +78,9 @@ TRACKED=(
   "backend/src/routes/events-rn-public.js"
   "backend/src/services/matchmaking-tags.js"
   "backend/src/services/rn-comms-worker.js"
+  # S217o: archivos del trial (deploy 58bbb84) que no estaban rastreados
+  "backend/src/routes/licenses.js"
+  "backend/public/js/i18n.js"
 )
 
 # ── Colores ───────────────────────────────────────────────────────────────────
