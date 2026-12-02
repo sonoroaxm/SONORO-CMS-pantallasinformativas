@@ -95,7 +95,7 @@ router.get('/licenses/mine', auth, async (req, res) => {
 });
 
 // ── POST /api/licenses/trial ──────────────────────────────────────────────────
-// S194: Trial 15 días + 150 MB storage cap. Elegible: smart_tv | windows.
+// S194: Trial + 150 MB storage cap · S217o: duración 5 días (antes 15). Elegible: smart_tv | windows.
 // 1 trial por usuario TOTAL (constraint licenses_one_trial_per_user).
 router.post('/licenses/trial', auth, async (req, res) => {
   const pool = global.pool;
@@ -117,8 +117,8 @@ router.post('/licenses/trial', auth, async (req, res) => {
          (user_id, product, months, start_date, end_date, status, currency,
           amount, unit_price, discount_pct, is_free_grant, is_trial, trial_days,
           created_by, note)
-       VALUES ($1, $2, 1, NOW(), NOW() + INTERVAL '15 days', 'active', $3,
-               0, 0, 0, TRUE, TRUE, 15, $1, 'trial 15d 150MB')
+       VALUES ($1, $2, 1, NOW(), NOW() + INTERVAL '5 days', 'active', $3,
+               0, 0, 0, TRUE, TRUE, 5, $1, 'trial 5d 150MB')
        RETURNING id, product, start_date, end_date, is_trial, trial_days`,
       [req.user.id, product, currency]
     );

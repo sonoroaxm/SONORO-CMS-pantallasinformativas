@@ -2332,10 +2332,10 @@
           <div class="lic-kpi-card"><div class="lic-kpi-label" data-i18n="lic.kpi_pending">Órdenes pendientes</div><div class="lic-kpi-val" id="licKpiPending">—</div></div>
         </div>
 
-        <!-- CTA trial (S194: self-service · 15d · 150 MB · smart_tv|windows) -->
+        <!-- CTA trial (S194: self-service · 5d (S217o) · 150 MB · smart_tv|windows) -->
         <div class="lic-trial-cta" id="licTrialCta" style="display:none;">
           <div>
-            <div class="lic-trial-title" data-i18n="lic.trial_title">Prueba gratis 15 días</div>
+            <div class="lic-trial-title" data-i18n="lic.trial_title">Prueba gratis 5 días</div>
             <div class="lic-trial-sub" data-i18n="lic.trial_sub">Escoge Smart TV o Windows. Incluye 150 MB durante la prueba. Solo una prueba por cuenta.</div>
           </div>
           <button class="lic-btn-grad" onclick="openLicTrialModal()" data-i18n="lic.trial_btn">Activar prueba</button>
@@ -17709,7 +17709,7 @@ async function licCreateTrial() {
     });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(data.error || 'No se pudo activar la prueba');
-    const okMsg = (window.SonoroI18n && SonoroI18n.t('lic.trial_activated_toast')) || 'Prueba de 15 días activada';
+    const okMsg = (window.SonoroI18n && SonoroI18n.t('lic.trial_activated_toast')) || 'Prueba de 5 días activada';
     showStatus(okMsg, 'success');
     closeLicTrialModal();
     await loadLicencias();
@@ -18203,11 +18203,11 @@ async function licSubmitUsdOrder() {
   </div>
 </div>
 
-<!-- Trial 15 días · 150 MB · smart_tv|windows (S194) -->
+<!-- Trial 5 días · 150 MB · smart_tv|windows (S194, 5d S217o) -->
 <div id="licTrialModal" onclick="if(event.target===this)closeLicTrialModal()">
   <div class="modal-content" style="max-width:460px;">
     <div class="lic-modal-title" data-i18n="lic.trial_modal_title">Activar prueba gratis</div>
-    <div class="lic-modal-sub" data-i18n="lic.trial_modal_sub">Escoge un producto. 15 días · 150 MB de almacenamiento · sin tarjeta · solo una prueba por cuenta.</div>
+    <div class="lic-modal-sub" data-i18n="lic.trial_modal_sub">Escoge un producto. 5 días · 150 MB de almacenamiento · sin tarjeta · solo una prueba por cuenta.</div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
       <label class="lic-trial-prod-opt" style="background:var(--surface2);border:1px solid rgba(255,27,141,.35);border-radius:8px;padding:14px;cursor:pointer;display:block;">

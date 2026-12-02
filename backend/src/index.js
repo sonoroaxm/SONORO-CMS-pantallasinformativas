@@ -690,14 +690,14 @@ app.post('/api/auth/register', registerLimiter, async (req, res) => {
     }
 
     // ─────────────────────────────────────────────────────────────
-    // RAMA SIGNAGE (default, retrocompat S197j) — trial 15d / 150 MB smart_tv
+    // RAMA SIGNAGE (default, retrocompat S197j) — trial 5d (S217o, antes 15d) / 150 MB smart_tv
     // ─────────────────────────────────────────────────────────────
     const defaultFeatures = { turnos: false, analytics: false, dual_hdmi: false, onpremise: false };
     const result = await pool.query(
       `INSERT INTO users (email, password, name, features, smarttv_enabled, smarttv_enabled_at,
                           license_type, license_status, license_start, license_end, storage_limit_mb)
        VALUES ($1, $2, $3, $4, true, NOW(),
-               'smart_tv', 'trial', NOW(), NOW() + INTERVAL '15 days', 150)
+               'smart_tv', 'trial', NOW(), NOW() + INTERVAL '5 days', 150)
        RETURNING id, email, name, features, smarttv_enabled, role, currency`,
       [email, hashedPassword, name || email, JSON.stringify(defaultFeatures)]
     );
@@ -711,8 +711,8 @@ app.post('/api/auth/register', registerLimiter, async (req, res) => {
            (user_id, product, months, start_date, end_date, status, currency,
             amount, unit_price, discount_pct, is_free_grant, is_trial, trial_days,
             created_by, note)
-         VALUES ($1, 'smart_tv', 1, NOW(), NOW() + INTERVAL '15 days', 'active', $2,
-                 0, 0, 0, TRUE, TRUE, 15, $1, 'trial 15d 150MB — auto register S197j')`,
+         VALUES ($1, 'smart_tv', 1, NOW(), NOW() + INTERVAL '5 days', 'active', $2,
+                 0, 0, 0, TRUE, TRUE, 5, $1, 'trial 5d 150MB — auto register S197j·S217o')`,
         [user.id, user.currency || 'COP']
       );
     } catch (e) {
